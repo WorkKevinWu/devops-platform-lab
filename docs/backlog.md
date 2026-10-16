@@ -1,0 +1,24 @@
+# Initial Backlog — Weeks 1–2
+
+## Week 1: Define the project
+
+- [x] Confirm the project folder and inspect its starting state.
+- [x] Agree on the goal, target role, time budget, local-first approach, and AWS boundary.
+- [x] Sketch the planned system flow.
+- [x] Record initial architecture decisions.
+- [ ] Review these notes and adjust anything that no longer matches the project.
+
+**Week 1 gate:** The brief, architecture sketch, ADRs, backlog, and evidence convention agree. Unknowns remain labeled as unknown; no AWS resources are provisioned.
+
+## Week 2: Build a small local application
+
+- [ ] Create a small FastAPI service with /health/live and /health/ready endpoints.
+- [ ] Add tests for normal behavior and at least one error path.
+- [ ] Add structured logs and a basic metrics endpoint.
+- [ ] Build a non-root container image and document repeatable local commands.
+
+**Week 2 gate:** The service runs locally from documented commands; health endpoints behave as defined; tests pass; the image builds and runs as a non-root user. Record actual output as evidence.
+
+## Out of the critical path
+
+- EKS and any AWS deployment. Consider these later as separately planned, cost-checked, explicitly approved experiments.
