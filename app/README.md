@@ -24,7 +24,7 @@ There are no external dependencies yet, so both checks currently return success 
 
 ## Run tests
 
-Install the development dependencies and run pytest:
+Install the development dependencies and run pytest. In Git Bash, use the virtual-environment executable:
 
-    python -m pip install -r requirements-dev.txt
-    python -m pytest
+    ./.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+    ./.venv/Scripts/python.exe -m pytest -q
