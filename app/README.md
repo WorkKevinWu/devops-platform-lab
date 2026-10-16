@@ -1,0 +1,30 @@
+# Sample API
+
+A small FastAPI service for the local-first DevOps portfolio.
+
+## Prerequisite
+
+Install Python 3.12 or newer and make the python command available in your shell.
+
+## Run locally
+
+From this directory, create and activate a virtual environment, then install the runtime dependencies:
+
+    python -m venv .venv
+    source .venv/Scripts/activate
+    python -m pip install -r requirements.txt
+    python -m uvicorn main:app --reload
+
+The API listens on http://127.0.0.1:8000. Health checks:
+
+- GET /health/live — the process is running.
+- GET /health/ready — the service is ready to accept requests.
+
+There are no external dependencies yet, so both checks currently return success whenever the app is running. Readiness should gain dependency checks if the service later depends on a database or another service.
+
+## Run tests
+
+Install the development dependencies and run pytest:
+
+    python -m pip install -r requirements-dev.txt
+    python -m pytest
