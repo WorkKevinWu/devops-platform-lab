@@ -20,7 +20,9 @@ The API listens on http://127.0.0.1:8000. Health checks:
 - GET /health/live — the process is running.
 - GET /health/ready — the service is ready to accept requests.
 
-There are no external dependencies yet, so both checks currently return success whenever the app is running. Readiness should gain dependency checks if the service later depends on a database or another service.
+Each request produces one JSON log line with a timestamp, request ID, method, path, status code, and duration. Query strings and headers are not logged. The response includes the same request ID in the X-Request-ID header.
+
+There are no external dependencies yet, so both health checks currently return success whenever the app is running. Readiness should gain dependency checks if the service later depends on a database or another service.
 
 ## Run tests
 

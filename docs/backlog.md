@@ -13,8 +13,9 @@
 ## Week 2: Build a small local application
 
 - [x] Create a small FastAPI service with /health/live and /health/ready endpoints.
-- [x] Add tests for both health endpoints.
-- [ ] Add structured logs and a basic metrics endpoint.
+- [x] Add tests for health responses, request IDs, and JSON request logging.
+- [x] Add structured request logs.
+- [ ] Add a basic metrics endpoint.
 - [ ] Build a non-root container image and document repeatable local commands.
 
 **Week 2 gate:** The service runs locally from documented commands; health endpoints behave as defined; tests pass; logs and metrics are available; the image builds and runs as a non-root user. Record actual output as evidence.
