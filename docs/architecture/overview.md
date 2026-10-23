@@ -1,19 +1,61 @@
 # System Overview
 
-Developer change
-  → CI checks (tests, lint, image and security checks)
-  → Container image
-  → GitOps configuration (Argo CD)
-  → Local kind workload
-  → Prometheus metrics
-  → Grafana dashboards and actionable alerts
+## Purpose
 
-AWS Terraform
-  → format, validate, and scan in local/CI checks
-  → no routine apply or AWS provisioning
+This project is planned as a local-first delivery and operations workflow for a small FastAPI service. A developer change should be checked, packaged, deployed to a local Kubernetes cluster, and observed. Git is the record of intended changes. The workflow does not need AWS to run.
 
-The application and its core runtime are intended to work locally. Git is the source of desired configuration; Argo CD reconciles that configuration with kind. Prometheus collects service signals, while Grafana presents dashboards and alerts.
+## Planned application path
 
-Terraform describes optional AWS infrastructure. The core workflow checks the code without creating resources. Any future AWS deployment is a separate experiment requiring a cost estimate, cleanup plan, and explicit approval. EKS is optional and outside the critical path.
+Developer changes application or deployment files
+        |
+        v
+CI checks the change
+(tests, lint, image build, security checks)
+        |
+        v
+Build a versioned container image
+        |
+        v
+Update reviewed deployment configuration in Git
+(configuration points to the image version)
+        |
+        v
+Argo CD reads that configuration and reconciles the local kind cluster
+        |
+        v
+The service runs as a workload in kind
+        |
+        +------> Prometheus scrapes service metrics
+                         |
+                         v
+                  Grafana dashboards and alerts
+```
 
-This is the planned design; it is not evidence that these components have been implemented or run.
+### What each stage means
+
+1. **Make a change.** A developer edits the service or its deployment configuration and records the change in Git. Git history lets someone review what was intended and when.
+2. **Check the change.** CI is intended to run automated checks before a change is accepted: application tests, linting, a container image build, and security checks. A failed check should be fixed before proceeding.
+3. **Package the service.** The image contains the application and its runtime dependencies. It should be tagged with a version that can be referenced by deployment configuration, so the running version can be identified and rolled back.
+4. **Declare the desired deployment.** Kubernetes configuration is stored in Git and refers to the image version and the service settings. This Git configuration describes the desired state; it is not itself the running service.
+5. **Reconcile with kind.** Argo CD watches the selected Git configuration and compares it with the local kind cluster. When they differ, Argo CD applies the declared configuration so the cluster moves toward that desired state. This is the GitOps step.
+6. **Run and observe.** The service runs in kind. Prometheus is intended to collect its metrics, and Grafana is intended to display dashboards and alert on conditions that need attention. Observations can lead to another code or configuration change, restarting the cycle.
+
+The flow separates **building** an image from **deploying** it: CI produces and checks the image; the Git-tracked deployment configuration selects the image version; Argo CD applies that desired state to kind. The exact image registry and CI/Git hosting setup are implementation details to decide as the project is built.
+
+## Optional AWS Terraform path
+
+```text
+Terraform code for optional AWS infrastructure
+        |
+        v
+Format, validate, lint, and scan locally or in CI
+        |
+        v
+Stop: routine workflow does not run terraform apply
+```
+
+Terraform checks can catch problems in infrastructure code, but they do not create resources and do not prove that AWS infrastructure works. Any actual AWS deployment, including EKS, is a separate optional experiment. Before it, the project requires a cost estimate within the stated budget, a cleanup plan, and explicit approval. AWS is not required for the core portfolio workflow.
+
+## Scope and implementation status
+
+This document describes the **planned design**, not a claim that every stage is implemented or has been exercised. The repository currently contains a small FastAPI application and health/metrics-related work; the full CI, image, GitOps, kind, Prometheus, and Grafana path remains a target to build and record with evidence. Update this section as components are implemented and verified.
