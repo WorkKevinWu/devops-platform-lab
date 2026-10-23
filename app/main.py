@@ -1,6 +1,6 @@
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from time import perf_counter
 from uuid import uuid4
 
@@ -32,7 +32,7 @@ class JsonLogFormatter(logging.Formatter):
             payload = {"message": record.getMessage()}
 
         payload["timestamp"] = datetime.fromtimestamp(
-            record.created, tz=timezone.utc
+            record.created, tz=UTC
         ).isoformat()
         payload["level"] = record.levelname
         return json.dumps(payload, separators=(",", ":"), default=str)

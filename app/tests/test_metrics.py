@@ -1,9 +1,7 @@
 import re
 
 from fastapi.testclient import TestClient
-
 from main import app
-
 
 client = TestClient(app)
 
@@ -20,7 +18,7 @@ def _counter_value(body: str, name: str, labels: dict[str, str]) -> float:
         + r"\} "
         + r"(\d+(?:\.\d+)?)$"
     )
-    match = re.search(pattern, body, re.M)
+    match = re.search(pattern, body, re.MULTILINE)
     if match is None:
         return 0.0
     return float(match.group(1))

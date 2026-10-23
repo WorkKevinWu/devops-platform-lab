@@ -2,9 +2,7 @@ import json
 import logging
 
 from fastapi.testclient import TestClient
-
 from main import JsonLogFormatter, app, logger
-
 
 client = TestClient(app)
 
