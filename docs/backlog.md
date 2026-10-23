@@ -16,7 +16,7 @@
 - [x] Add tests for health responses, request IDs, and JSON request logging.
 - [x] Add structured request logs.
 - [x] Add a basic metrics endpoint.
-- [ ] Build a non-root container image and document repeatable local commands.
+- [x] Add a pinned-base, non-root Docker image definition and repeatable Make targets for test, lint, build, and run.
 
 **Week 2 gate:** The service runs locally from documented commands; health endpoints behave as defined; tests pass; logs and metrics are available; the image builds and runs as a non-root user. Record actual output as evidence.
 
