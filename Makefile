@@ -14,3 +14,31 @@ build:
 
 run:
 	docker run --rm -p 8000:8000 $(IMAGE)
+	
+TF_ROOTS := infra/terraform/environments/dev infra/terraform/environments/prod
+
+.PHONY: terraform-fmt terraform-validate terraform-lint terraform-security terraform-check
+
+terraform-fmt:
+	terraform fmt -check -recursive infra/terraform
+
+terraform-validate:
+	@set -eu; \
+	for dir in $(TF_ROOTS); do \
+		terraform -chdir="$$dir" init -backend=false -lockfile=readonly; \
+		terraform -chdir="$$dir" validate; \
+	done
+
+terraform-lint:
+	@set -eu; \
+	for dir in $(TF_ROOTS); do \
+		tflint --chdir="$$dir"; \
+	done
+
+terraform-security:
+	@set -eu; \
+	for dir in $(TF_ROOTS); do \
+		checkov -d "$$dir" --framework terraform; \
+	done
+
+terraform-check: terraform-fmt terraform-validate terraform-lint terraform-security
