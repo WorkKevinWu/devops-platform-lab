@@ -23,7 +23,7 @@ jobs:
       - name: Install Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.6.6"
+          terraform_version: "1.9.8"
 
       - name: Install TFLint
         uses: terraform-linters/setup-tflint@v4
