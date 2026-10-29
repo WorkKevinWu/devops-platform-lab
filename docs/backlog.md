@@ -26,9 +26,9 @@
 - [ ] Create reusable networking and IAM modules with documented inputs and outputs.
 - [ ] Add `dev` and `prod` environment roots that call the modules, with required inputs and safe defaults.
 - [ ] Keep Terraform local-state by default; document its tradeoffs and conditions for considering remote state in ADR 0002.
-- [ ] Add automated Terraform formatting, validation, lint, and static security checks for both environment roots.
-- [ ] Ensure routine local and CI workflows do not run `terraform apply`, require AWS credentials, or provision AWS resources.
-- [ ] Record actual commands and results under `docs/evidence/week-03/`.
+- [x] Add automated Terraform formatting, validation, lint, and static security checks for both environment roots.
+- [x] Ensure routine local and CI workflows do not run `terraform apply`, require AWS credentials, or provision AWS resources.
+- [x] Record actual commands and results under `docs/evidence/week-03/`.
 
 **Week 3 gate:** Both environment roots use the shared modules; formatting, validation, lint, and static security checks have recorded results; the lock file is committed; local state and its tradeoffs are documented; no AWS resources were created.
 
