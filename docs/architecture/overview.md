@@ -58,4 +58,4 @@ Terraform checks can catch problems in infrastructure code, but they do not crea
 
 ## Scope and implementation status
 
-This document describes the **planned design**, not a claim that every stage is implemented or has been exercised. The repository currently contains a small FastAPI application and health/metrics-related work; the full CI, image, GitOps, kind, Prometheus, and Grafana path remains a target to build and record with evidence. Update this section as components are implemented and verified.
+This document describes the **planned design**, not a claim that every stage is implemented or has been exercised. The Terraform validation path is implemented: GitHub Actions checks formatting, validates, lints, and scans both the `dev` and `prod` roots without AWS credentials or `terraform apply`; the passing run is recorded in [`docs/evidence/week-03/terraform-ci.md`](../evidence/week-03/terraform-ci.md). The application delivery path—application CI, image publishing, GitOps, kind, Prometheus, and Grafana—remains planned work to build and record with evidence. Update this section as components are implemented and verified.

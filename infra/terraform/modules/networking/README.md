@@ -23,7 +23,7 @@ Creates a VPC and optional public and private subnets across the supplied availa
 
 ## Network behavior
 
-Public subnets receive a route to an internet gateway and map public IPv4 addresses on launch. Private subnets have a dedicated route table with no internet egress route; this module does not create NAT gateways. Review any intended public exposure and traffic costs before a separately approved apply.
+Public subnets receive a route to an internet gateway, but do not automatically map public IPv4 addresses on launch. Private subnets have a dedicated route table with no internet egress route; this module does not create NAT gateways. Review any intended public exposure and traffic costs before a separately approved apply.
 
 ## Example
 
