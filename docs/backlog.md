@@ -32,6 +32,18 @@
 
 **Week 3 gate:** Both environment roots use the shared modules; formatting, validation, lint, and static security checks have recorded results; the lock file is committed; local state and its tradeoffs are documented; no AWS resources were created.
 
+## Week 4: Harden and review Terraform definitions
+
+- [x] Review the existing networking and IAM modules and environment roots; document the minimum required ingress, egress, permissions, and trust boundaries, and remove or narrow anything broader than necessary. See [`docs/evidence/week-04/network-iam-review.md`](evidence/week-04/network-iam-review.md).
+- [ ] Review public exposure, logging, encryption, and privilege boundaries across the Terraform definitions; record assumptions, findings, and any justified exceptions.
+- [ ] Add Checkov security scanning to the existing local/CI validation workflow, resolve actionable findings, and document exceptions with their rationale.
+- [ ] Add a Terraform cost-estimation check where supported; record its scope, assumptions, and results, and flag costs that need verification before any optional deployment.
+- [ ] Add policy checks that fail on agreed dangerous defaults, including unrestricted public ingress, unintended public access, missing encryption or required logging, and overly broad IAM permissions.
+- [ ] Expand the Terraform state documentation to explain remote-state prerequisites, storage and service cost implications, locking, and backup/recovery; retain local state as the default.
+- [ ] Record actual Week 4 commands, scan and policy findings, cost-estimation output (or why unavailable), security review, and state guidance under `docs/evidence/week-04/`.
+
+**Week 4 gate:** Network and IAM boundaries have been reviewed and documented; Checkov and policy checks run in validation with findings addressed or justified; cost estimation is recorded where available; remote-state prerequisites, costs, locking, and recovery are explained while local state remains the default. No AWS resources are provisioned as part of routine Week 4 work.
+
 ## Out of the critical path
 
 - EKS and any AWS deployment. Consider these later as separately planned, cost-checked, explicitly approved experiments.
