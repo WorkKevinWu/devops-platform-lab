@@ -35,7 +35,7 @@
 ## Week 4: Harden and review Terraform definitions
 
 - [x] Review the existing networking and IAM modules and environment roots; document the minimum required ingress, egress, permissions, and trust boundaries, and remove or narrow anything broader than necessary. See [`docs/evidence/week-04/network-iam-review.md`](evidence/week-04/network-iam-review.md).
-- [ ] Review public exposure, logging, encryption, and privilege boundaries across the Terraform definitions; record assumptions, findings, and any justified exceptions.
+- [x] Review public exposure, logging, encryption, and privilege boundaries across the Terraform definitions; record assumptions, findings, and any justified exceptions. See [`docs/evidence/week-04/exposure-logging-encryption-review.md`](evidence/week-04/exposure-logging-encryption-review.md).
 - [ ] Add Checkov security scanning to the existing local/CI validation workflow, resolve actionable findings, and document exceptions with their rationale.
 - [ ] Add a Terraform cost-estimation check where supported; record its scope, assumptions, and results, and flag costs that need verification before any optional deployment.
 - [ ] Add policy checks that fail on agreed dangerous defaults, including unrestricted public ingress, unintended public access, missing encryption or required logging, and overly broad IAM permissions.
