@@ -2,6 +2,18 @@
 
 **Status:** Proposed for team agreement. These rules describe the current Terraform scaffolding and should be treated as the baseline for the Week 4 policy checks once accepted.
 
+## Policy tool choice
+
+**Recommendation: use Checkov** for both the existing Terraform security scan and the custom Week 4 rules. The repository already installs and runs Checkov against both Terraform roots locally and in CI (`make terraform-security`), so this choice adds no second scanner or new CI setup. Checkov scans Terraform and supports custom Python or YAML policies, which lets us enforce project-specific rules in addition to its built-in checks ([Checkov custom policies](https://www.checkov.io/3.Custom%20Policies/Custom%20Policies%20Overview.html)).
+
+The existing scan command is:
+
+```sh
+make terraform-security
+```
+
+That command currently runs Checkov's built-in Terraform checks. The agreed baseline still needs to be translated into custom rules and then added to this command and CI. Checkov scans configuration; it does not inspect live AWS resources. No policy rule or scan result is claimed by this tool-selection decision.
+
 ## Scope
 
 Apply these checks to Terraform in `infra/terraform/environments/dev` and `infra/terraform/environments/prod`, including resources from the shared modules. This is a static configuration baseline; it does not inspect live AWS resources. The current roots are validation scaffolding and define no application workload or workload security groups.
