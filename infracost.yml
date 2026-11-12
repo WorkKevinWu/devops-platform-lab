@@ -1,0 +1,18 @@
+version: "0.3"
+
+projects:
+  - path: infra/terraform/environments/dev
+    name: dev
+    terraform:
+      vars:
+        aws_region: us-west-2
+        availability_zones:
+          - us-west-2a
+
+  - path: infra/terraform/environments/prod
+    name: prod
+    terraform:
+      vars:
+        aws_region: us-west-2
+        availability_zones:
+          - us-west-2a

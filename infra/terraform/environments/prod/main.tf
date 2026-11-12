@@ -6,7 +6,10 @@ module "networking" {
   availability_zones   = var.availability_zones
   public_subnet_cidrs  = var.public_subnet_cidrs
   private_subnet_cidrs = var.private_subnet_cidrs
-  tags                 = { Environment = "prod" }
+  tags = {
+    Environment = "Prod"
+    Service     = "devops-platform-api"
+  }
 }
 
 module "workload_role" {
@@ -15,5 +18,8 @@ module "workload_role" {
   role_name       = "platform-prod-workload"
   trusted_service = "ec2.amazonaws.com"
   description     = "Workload role for the prod environment."
-  tags            = { Environment = "prod" }
+  tags = {
+    Environment = "Prod"
+    Service     = "devops-platform-api"
+  }
 }
