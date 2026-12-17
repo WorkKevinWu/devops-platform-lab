@@ -47,12 +47,12 @@
 ## Week 5: Deploy the app to local Kubernetes with kind
 
 - [x] Create a local kind cluster and verify its nodes are `Ready`. The existing `desktop` cluster has three ready nodes.
-- [x] Make cluster creation repeatable with [`scripts/kind-up.sh`](../scripts/kind-up.sh). It reuses the existing `desktop` cluster (`kind-desktop`) and creates it if missing.
+- [x] Make cluster creation repeatable with [`scripts/kind-up.sh`](../scripts/kind-up.sh). It reuses the existing `desktop` cluster (`kind-desktop`) and creates it if missing; set `KIND_CLUSTER_NAME=week5` to use a dedicated Week 5 cluster.
 - [x] Add base Kubernetes manifests for the app: a namespace, Deployment, and Service in [`k8s/base/`](../k8s/base/).
 - [x] Configure readiness and liveness probes, CPU/memory requests and limits, non-root execution, and a restrictive security context in the Deployment.
 - [x] Apply the manifests to kind and confirm the Deployment rollout succeeds.
-- [ ] Smoke-test `/health/ready`, `/health/live`, and `/metrics` through a port-forward.
-- [ ] Add a repeatable deploy and cleanup path, including removing the kind cluster when the exercise is complete.
+- [x] Smoke-test `/health/ready`, `/health/live`, and `/metrics` through a port-forward.
+- [x] Add a repeatable deploy and cleanup path, including removing the kind cluster when the exercise is complete.
 - [ ] Document what kind validates and what still requires validation on a managed Kubernetes service.
 - [ ] Record actual Week 5 commands and results under `docs/evidence/week-05/`; do not mark planned results as measured.
 
