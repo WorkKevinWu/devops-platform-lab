@@ -1,4 +1,4 @@
-# Project Backlog — Weeks 1–3
+# Project Backlog — Weeks 1–5
 
 ## Week 1: Define the project
 
@@ -43,6 +43,20 @@
 - [ ] Record actual Week 4 commands, scan and policy findings, cost-estimation output (or why unavailable), security review, and state guidance under `docs/evidence/week-04/`.
 
 **Week 4 gate:** Network and IAM boundaries have been reviewed and documented; Checkov and policy checks run in validation with findings addressed or justified; cost estimation is recorded where available; remote-state prerequisites, costs, locking, and recovery are explained while local state remains the default. No AWS resources are provisioned as part of routine Week 4 work.
+
+## Week 5: Deploy the app to local Kubernetes with kind
+
+- [x] Create a local kind cluster and verify its nodes are `Ready`. The existing `desktop` cluster has three ready nodes.
+- [x] Make cluster creation repeatable with [`scripts/kind-up.sh`](../scripts/kind-up.sh). It reuses the existing `desktop` cluster (`kind-desktop`) and creates it if missing.
+- [x] Add base Kubernetes manifests for the app: a namespace, Deployment, and Service in [`k8s/base/`](../k8s/base/).
+- [x] Configure readiness and liveness probes, CPU/memory requests and limits, non-root execution, and a restrictive security context in the Deployment.
+- [x] Apply the manifests to kind and confirm the Deployment rollout succeeds.
+- [ ] Smoke-test `/health/ready`, `/health/live`, and `/metrics` through a port-forward.
+- [ ] Add a repeatable deploy and cleanup path, including removing the kind cluster when the exercise is complete.
+- [ ] Document what kind validates and what still requires validation on a managed Kubernetes service.
+- [ ] Record actual Week 5 commands and results under `docs/evidence/week-05/`; do not mark planned results as measured.
+
+**Week 5 gate:** The app deploys to kind with health probes and container safeguards; smoke tests pass; deployment and cleanup are repeatable; evidence records actual observations; and the kind validation boundary is documented. A successful kind run does not prove managed-cloud behavior.
 
 ## Out of the critical path
 
