@@ -59,7 +59,7 @@
 **Week 5 gate:** The app deploys to kind with health probes and container safeguards; smoke tests pass; deployment and cleanup are repeatable; evidence records actual observations; and the kind validation boundary is documented. A successful kind run does not prove managed-cloud behavior.
 
 ## Week 6: CI security gates and GitOps recovery
-
+   
 - [ ] Add a GitHub Actions workflow for the app that runs tests, lint, and a Docker image build on pull requests and pushes to `main`; reuse the existing Make targets where practical.
 - [ ] Add dependency and container image vulnerability scans; keep the image local to the CI runner unless publishing is explicitly needed.
 - [ ] Pin every GitHub Action in all workflows to a verified full commit SHA, with a version comment for maintainability.
