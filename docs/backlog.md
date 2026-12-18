@@ -58,6 +58,20 @@
 
 **Week 5 gate:** The app deploys to kind with health probes and container safeguards; smoke tests pass; deployment and cleanup are repeatable; evidence records actual observations; and the kind validation boundary is documented. A successful kind run does not prove managed-cloud behavior.
 
+## Week 6: CI security gates and GitOps recovery
+
+- [ ] Add a GitHub Actions workflow for the app that runs tests, lint, and a Docker image build on pull requests and pushes to `main`; reuse the existing Make targets where practical.
+- [ ] Add dependency and container image vulnerability scans; keep the image local to the CI runner unless publishing is explicitly needed.
+- [ ] Pin every GitHub Action in all workflows to a verified full commit SHA, with a version comment for maintainability.
+- [ ] Set minimal workflow token permissions (`contents: read` by default); add permissions or secrets only when a specific workflow step requires them, and document why.
+- [ ] Add an Argo CD `Application` manifest targeting the existing `k8s/base/` resources, or document repeatable local Argo CD installation and connection instructions for kind.
+- [ ] Ensure the image reference and local kind image-loading/build workflow are compatible with Argo CD deployment.
+- [ ] Configure the CI check as a required PR status check, then demonstrate a controlled bad app change being rejected and capture the failed check.
+- [ ] Demonstrate GitOps recovery from a controlled bad manifest revision by restoring a known-good revision with a `git revert` commit and observing Argo CD reconcile it.
+- [ ] Record actual workflow, scan, Argo CD, rejection, and recovery results under `docs/evidence/week-06/`; keep unobserved results marked as pending.
+
+**Week 6 gate:** Pull requests receive automated test, lint, build, and vulnerability checks; workflow actions are SHA-pinned and permissions are minimal; Argo CD can reconcile the app from Git (or local installation is documented); and evidence shows a bad change rejected and a known-good desired state restored.
+
 ## Out of the critical path
 
 - EKS and any AWS deployment. Consider these later as separately planned, cost-checked, explicitly approved experiments.
