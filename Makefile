@@ -1,4 +1,4 @@
-.PHONY: test lint audit build run
+.PHONY: test lint audit build image-scan run
 
 IMAGE ?= devops-platform-api
 PYTHON ?= python
@@ -14,6 +14,9 @@ audit:
 
 build:
 	docker build -f app/Dockerfile -t $(IMAGE) app
+
+image-scan:
+	trivy image --exit-code 1 --severity HIGH,CRITICAL $(IMAGE)
 
 run:
 	docker run --rm -p 8000:8000 $(IMAGE)
