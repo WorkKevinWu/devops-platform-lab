@@ -1,4 +1,4 @@
-.PHONY: test lint build run
+.PHONY: test lint audit build run
 
 IMAGE ?= devops-platform-api
 PYTHON ?= python
@@ -8,6 +8,9 @@ test:
 
 lint:
 	$(PYTHON) -m ruff check app
+
+audit:
+	$(PYTHON) -m pip_audit -r app/requirements-dev.txt
 
 build:
 	docker build -f app/Dockerfile -t $(IMAGE) app
