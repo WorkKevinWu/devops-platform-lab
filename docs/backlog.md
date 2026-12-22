@@ -62,8 +62,8 @@
    
 - [x] Add a GitHub Actions workflow for the app that runs tests, lint, and a Docker image build on pull requests and pushes to `main`; reuse the existing Make targets where practical.
 - [x] Add dependency and container image vulnerability scans; keep the image local to the CI runner unless publishing is explicitly needed.
-- [ ] Pin every GitHub Action in all workflows to a verified full commit SHA, with a version comment for maintainability.
-- [ ] Set minimal workflow token permissions (`contents: read` by default); add permissions or secrets only when a specific workflow step requires them, and document why.
+- [x] Pin every GitHub Action in all workflows to a verified full commit SHA, with a version comment for maintainability.
+- [x] Set minimal workflow token permissions (`contents: read` by default); add permissions or secrets only when a specific workflow step requires them, and document why.
 - [ ] Add an Argo CD `Application` manifest targeting the existing `k8s/base/` resources, or document repeatable local Argo CD installation and connection instructions for kind.
 - [ ] Ensure the image reference and local kind image-loading/build workflow are compatible with Argo CD deployment.
 - [ ] Configure the CI check as a required PR status check, then demonstrate a controlled bad app change being rejected and capture the failed check.

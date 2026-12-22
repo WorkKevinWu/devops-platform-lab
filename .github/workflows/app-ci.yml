@@ -7,6 +7,8 @@ on:
     branches: [main]
 
 permissions:
+# Least-privilege default: only read access is needed to check out code.
+# No write permissions or secrets are required because builds/scans stay local to the runner.
   contents: read
 
 jobs:
