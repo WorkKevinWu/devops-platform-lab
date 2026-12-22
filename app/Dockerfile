@@ -11,7 +11,7 @@ COPY requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir --requirement requirements.txt
 
 # Stage 2: Distroless runtime (no apt, bash, curl, or OS package manager)
-FROM gcr.io/distroless/cc-debian12@ssha256:e5d81ddde149641e2a9ba55be4545bc125c67de07508b03ba4c22e6eb0ded5aa
+FROM gcr.io/distroless/cc-debian12@sha256:e5d81ddde149641e2a9ba55be4545bc125c67de07508b03ba4c22e6eb0ded5aa
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:/usr/local/bin:$PATH" \
