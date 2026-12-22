@@ -38,4 +38,12 @@ jobs:
         run: make build
 
       - name: Scan Docker image for vulnerabilities
-        run: make image-scan
+        uses: aquasecurity/trivy-action
+        with:
+          image-ref: devops-platform-api:latest
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          trivyignores: .trivyignore.yaml
