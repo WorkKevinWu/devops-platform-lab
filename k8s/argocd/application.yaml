@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: devops-platform-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com<your-username>/<your-repo>.git
+    targetRevision: main
+    path: k8s/base
+  destination:
+    server: https://default.svc
+    namespace: devops-platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+
