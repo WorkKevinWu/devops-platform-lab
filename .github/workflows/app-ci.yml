@@ -14,6 +14,8 @@ permissions:
 jobs:
   app-checks:
     runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: ${{ github.sha }}
 
     steps:
       - name: Check out repository
@@ -42,7 +44,7 @@ jobs:
       - name: Scan Docker image for vulnerabilities
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
-          image-ref: devops-platform-api:week5
+          image-ref: devops-platform-api:${{ env.IMAGE_TAG }}
           format: table
           exit-code: "1"
           ignore-unfixed: true
