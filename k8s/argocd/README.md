@@ -27,7 +27,7 @@ API Health Endpoint
 Prerequisites
 
 • Docker daemon running locally
-• kind and kubectl installed and available in your PATH
+• kind, kubectl, and make installed and available in your PATH
 • (Private repo only) A GitHub Fine-Grained Personal Access Token (PAT) with Contents (Read-only) access to WorkKevinWu/devops-platform-lab
 
 Step 1: Create or Verify the kind Cluster
@@ -43,12 +43,13 @@ Use code with caution.
 
 Step 2: Build & Load the Local Docker Image
 
-Because k8s/base/app.yaml uses devops-platform-api:week5 with imagePullPolicy: IfNotPresent, build the image locally and load it directly into the kind control-plane node:
+Because k8s/base/app.yaml uses devops-platform-api:week5 with imagePullPolicy: IfNotPresent, build the image locally and load it directly into the kind control-plane node before syncing Argo CD:
 bash
-# 1. Build the local Docker image
-docker build -t devops-platform-api:week5 .
+# Using the Makefile helper:
+make kind-load
 
-# 2. Load the image into the kind cluster
+# Or run manually:
+docker build -t devops-platform-api:week5 .
 kind load docker-image devops-platform-api:week5 --name desktop
 Use code with caution.
 
@@ -118,6 +119,23 @@ kubectl get all -n devops-platform
 kubectl port-forward svc/devops-platform-api -n devops-platform 8000:8000
 curl http://localhost:8000/health/ready
 Use code with caution.
+
+Troubleshooting Local Image & Sync Issues
+
+
+ErrImagePull or ImagePullBackOff after syncing
+
+• Cause: Argo CD synced k8s/base/app.yaml before devops-platform-api:week5 was loaded into the desktop kind node, or the local tag does not match the manifest.
+• Fix:
+	1. Confirm image: devops-platform-api:week5 and imagePullPolicy: IfNotPresent are set in k8s/base/app.yaml (never use :latest, which defaults to imagePullPolicy: Always).
+	2. Run make kind-load and verify the image exists inside the node:bash
+docker exec -it desktop-control-plane crictl images | grep devops-platform-api
+Use code with caution.
+
+Code changes don't appear after rebuilding with the same tag (week5)
+
+• Cause: If you rebuild devops-platform-api:week5 locally without changing the tag in Git, Argo CD still sees the manifest as Synced and will not recreate the running pod.
+• Fix: Run make kind-deploy (or kubectl rollout restart deployment/devops-platform-api -n devops-platform) after loading the updated image so Kubernetes pulls the newly loaded image into a fresh pod.
 
 Cleanup
 
