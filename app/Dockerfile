@@ -14,6 +14,7 @@ RUN pip install --no-cache-dir --requirement requirements.txt
 FROM gcr.io/distroless/cc-debian12@sha256:e5d81ddde149641e2a9ba55be4545bc125c67de07508b03ba4c22e6eb0ded5aa
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
+    PYTHONPATH="/opt/venv/lib/python3.12/site-packages" \
     PATH="/opt/venv/bin:/usr/local/bin:$PATH" \
     LD_LIBRARY_PATH="/usr/local/lib"
 
@@ -21,6 +22,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY --from=builder /usr/local/bin/python3* /usr/local/bin/
 COPY --from=builder /usr/local/lib/libpython3.12* /usr/local/lib/
 COPY --from=builder /usr/local/lib/python3.12 /usr/local/lib/python3.12
+COPY --from=builder /usr/lib/*-linux-gnu/libz.so* /usr/lib/
+COPY --from=builder /usr/lib/*-linux-gnu/libffi.so* /usr/lib/
+COPY --from=builder /usr/lib/*-linux-gnu/libssl.so* /usr/lib/
+COPY --from=builder /usr/lib/*-linux-gnu/libcrypto.so* /usr/lib/
+COPY --from=builder /usr/lib/*-linux-gnu/libexpat.so* /usr/lib/
 
 # Copy your installed packages and application code
 COPY --from=builder /opt/venv /opt/venv
@@ -31,4 +37,4 @@ COPY --chown=10001:10001 main.py ./main.py
 USER 10001:10001
 EXPOSE 8000
 
-ENTRYPOINT ["/opt/venv/bin/python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["/usr/local/bin/python3", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
