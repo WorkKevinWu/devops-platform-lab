@@ -1,7 +1,12 @@
-.PHONY: test lint build run
+PYTHON       ?= python
+IMAGE_NAME   ?= devops-platform-api
+IMAGE_TAG    ?= $(shell git rev-parse HEAD 2>/dev/null || echo local)
+IMAGE        ?= $(IMAGE_NAME):$(IMAGE_TAG)
+KIND_CLUSTER ?= desktop
+K8S_NS       ?= devops-platform
+DEPLOYMENT   ?= devops-platform-api
 
-IMAGE ?= devops-platform-api
-PYTHON ?= python
+.PHONY: test lint audit build image-scan run
 
 test:
 	$(PYTHON) -m pytest -q app/tests
@@ -9,12 +14,26 @@ test:
 lint:
 	$(PYTHON) -m ruff check app
 
+audit:
+	$(PYTHON) -m pip_audit -r app/requirements-dev.txt
+
 build:
 	docker build -f app/Dockerfile -t $(IMAGE) app
 
+image-scan:
+	trivy image --exit-code 1 --ignorefile .trivyignore.yaml --severity HIGH,CRITICAL $(IMAGE)
+
 run:
 	docker run --rm -p 8000:8000 $(IMAGE)
-	
+
+.PHONY: kind-load kind-deploy
+
+kind-load: build
+	kind load docker-image $(IMAGE) --name $(KIND_CLUSTER)
+
+kind-deploy: kind-load
+	kubectl rollout restart deployment/$(DEPLOYMENT) -n $(K8S_NS) || true
+
 TF_ROOTS := infra/terraform/environments/dev infra/terraform/environments/prod
 
 .PHONY: terraform-fmt terraform-validate terraform-lint terraform-security terraform-check

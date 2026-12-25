@@ -1,0 +1,11 @@
+vulnerabilities:
+  - id: CVE-2026-136270
+    expired_at: 2027-01-05
+    statement: "Waiting for upstream gcr.io/distroless/cc-debian12 rebuild with libc6 2.36-9+deb12u15."
+  - id: CVE-2026-84782
+    expired_at: 2027-01-05
+    statement: "Waiting for upstream gcr.io/distroless/cc-debian12 rebuild with libssl3 3.0.22-1~deb12u2."
+  - id: CVE-2026-146838
+    expired_at: 2027-01-31
+    statement: "Unfixed in Debian 12; only affects CP1255/yi_US locale."
+
