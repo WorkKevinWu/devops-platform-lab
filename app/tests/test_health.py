@@ -76,3 +76,7 @@ def test_request_emits_structured_log() -> None:
     assert payload["status_code"] == 200
     assert payload["request_id"]
     assert payload["duration_ms"] >= 0
+
+
+def test_ci_rejection_demo():
+    assert 1 == 2, "Intentional failure to demonstrate required status check"
