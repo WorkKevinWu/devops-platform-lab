@@ -66,7 +66,7 @@
 - [x] Set minimal workflow token permissions (`contents: read` by default); add permissions or secrets only when a specific workflow step requires them, and document why.
 - [x] Add an Argo CD `Application` manifest targeting the existing `k8s/base/` resources, or document repeatable local Argo CD installation and connection instructions for kind.
 - [x] Ensure the image reference and local kind image-loading/build workflow are compatible with Argo CD deployment.
-- [ ] Configure the CI check as a required PR status check, then demonstrate a controlled bad app change being rejected and capture the failed check.
+- [x] Configure the CI check as a required PR status check, then demonstrate a controlled bad app change being rejected and capture the failed check.
 - [ ] Demonstrate GitOps recovery from a controlled bad manifest revision by restoring a known-good revision with a `git revert` commit and observing Argo CD reconcile it.
 - [ ] Record actual workflow, scan, Argo CD, rejection, and recovery results under `docs/evidence/week-06/`; keep unobserved results marked as pending.
 

@@ -1,5 +1,7 @@
 PYTHON       ?= python
-IMAGE        ?= devops-platform-api:week5
+IMAGE_NAME   ?= devops-platform-api
+IMAGE_TAG    ?= $(shell git rev-parse HEAD 2>/dev/null || echo local)
+IMAGE        ?= $(IMAGE_NAME):$(IMAGE_TAG)
 KIND_CLUSTER ?= desktop
 K8S_NS       ?= devops-platform
 DEPLOYMENT   ?= devops-platform-api
