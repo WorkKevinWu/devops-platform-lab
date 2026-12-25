@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: devops-platform-api:nonexistent-tag-demo
+          image: devops-platform-api:week5
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
